@@ -1,0 +1,1 @@
+classe_lmf_freertos_2026_05_03\startup_stm32f103xb.o: startup_stm32f103xb.s
