@@ -29,4 +29,3 @@ void led2_toggle(){
     LED2_GPIO_Port->ODR ^= LED2_Pin;/*<翻转LED>*/
 
 }
-

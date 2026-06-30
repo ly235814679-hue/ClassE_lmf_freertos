@@ -1,66 +1,67 @@
+/*ÎÂ¶È¶ÁÈ¡Ïà¹Øº¯Êý*/
 #include "bsp_get_temp.h"
-#include "spi.h" // å¼•ç”¨ hspi2
+#include "spi.h" // ÒýÓÃ hspi2
 
-/* å­˜å‚¨è¯»å–åˆ°çš„ 12 ä½ ADC åŽŸå§‹æ•°æ® */
+/* ´æ´¢¶ÁÈ¡µ½µÄ 12 Î» ADC Ô­Ê¼Êý¾Ý */
 uint16_t RF_temp[4] = {0};
 uint16_t MOS_temp[4] = {0};
 
 /**
- * @brief  ä»Ž MCP3208 æŒ‡å®šé€šé“è¯»å– 12 ä½ ADC å€¼
- * @param  channel: é€šé“å· (0-7)
- * @retval 12ä½é‡‡æ ·ç»“æžœ (0-4095)
+ * @brief  ´Ó MCP3208 Ö¸¶¨Í¨µÀ¶ÁÈ¡ 12 Î» ADC Öµ
+ * @param  channel: Í¨µÀºÅ (0-7)
+ * @retval 12Î»²ÉÑù½á¹û (0-4095)
  */
 static uint16_t MCP3208_Read_Channel(uint8_t channel)
 {
     uint8_t tx_data[3] = {0};
-    uint8_t rx_data[3] = {0};
+    uint8_t rx_data[3] = {0};                                   
     uint16_t adc_value = 0;
 
-    /* æž„é€ æŽ§åˆ¶å­—èŠ‚ (æ ¹æ®æ•°æ®æ‰‹å†Œ Figure 6-1) 
-     * Byte 0: 0000 0(Start) (SGL) (D2) -> 0x06 | (D2ä½)
-     * Byte 1: (D1) (D0) X X X X X X   -> (D1 D0å·¦ç§»6ä½)
+    /* ¹¹Ôì¿ØÖÆ×Ö½Ú (¸ù¾ÝÊý¾ÝÊÖ²á Figure 6-1) 
+     * Byte 0: 0000 0(Start) (SGL) (D2) -> 0x06 | (D2Î»)
+     * Byte 1: (D1) (D0) X X X X X X   -> (D1 D0×óÒÆ6Î»)
      */
-    tx_data[0] = 0x06 | ((channel >> 2) & 0x01); // èµ·å§‹ä½=1, SGL=1(å•ç«¯), D2
+    tx_data[0] = 0x06 | ((channel >> 2) & 0x01); // ÆðÊ¼Î»=1, SGL=1(µ¥¶Ë), D2
     tx_data[1] = (channel & 0x03) << 6;          // D1, D0
-    tx_data[2] = 0x00;                           // å¡«å……å­—èŠ‚ç”¨äºŽæ—¶é’Ÿè¾“å‡º
+    tx_data[2] = 0x00;                           // Ìî³ä×Ö½ÚÓÃÓÚÊ±ÖÓÊä³ö
 
-    /* é€‰ä¸­èŠ¯ç‰‡ (PB12 CS ç½®ä½Ž) */
+    /* Ñ¡ÖÐÐ¾Æ¬ (PB12 CS ÖÃµÍ) */
     HAL_GPIO_WritePin(GPIOB, GPIO_PIN_12, GPIO_PIN_RESET);
 
-    /* SPI ä¼ è¾“ */
+    /* SPI ´«Êä */
     if (HAL_SPI_TransmitReceive(&hspi2, tx_data, rx_data, 3, 100) == HAL_OK)
     {
-        /* æŽ¥æ”¶é€»è¾‘:
-         * Byte 1 çš„ä½Ž4ä½æ˜¯æ•°æ®çš„é«˜4ä½ (B11-B8)
-         * Byte 2 æ˜¯æ•°æ®çš„ä½Ž8ä½ (B7-B0)
+        /* ½ÓÊÕÂß¼­:
+         * Byte 1 µÄµÍ4Î»ÊÇÊý¾ÝµÄ¸ß4Î» (B11-B8)
+         * Byte 2 ÊÇÊý¾ÝµÄµÍ8Î» (B7-B0)
          */
         adc_value = ((rx_data[1] & 0x0F) << 8) | rx_data[2];
     }
 
-    /* é‡Šæ”¾èŠ¯ç‰‡ (PB12 CS ç½®é«˜) */
+    /* ÊÍ·ÅÐ¾Æ¬ (PB12 CS ÖÃ¸ß) */
     HAL_GPIO_WritePin(GPIOB, GPIO_PIN_12, GPIO_PIN_SET);
 
     return adc_value;
 }
 
 /**
- * @brief  èŽ·å– CH0-CH3 çš„æ•°æ®åˆ° RF_temp
+ * @brief  »ñÈ¡ CH0-CH3 µÄÊý¾Ýµ½ RF_temp
  */
 void Get_RF_temp(void)
 {
     for (uint8_t i = 0; i < 4; i++)
     {
-        RF_temp[i] = MCP3208_Read_Channel(i); // è¯»å–é€šé“ 0, 1, 2, 3
+        RF_temp[i] = MCP3208_Read_Channel(i); // ¶ÁÈ¡Í¨µÀ 0, 1, 2, 3
     }
 }
 
 /**
- * @brief  èŽ·å– CH4-CH7 çš„æ•°æ®åˆ° MOS_temp
+ * @brief  »ñÈ¡ CH4-CH7 µÄÊý¾Ýµ½ MOS_temp
  */
 void Get_MOS_temp(void)
 {
     for (uint8_t i = 0; i < 4; i++)
     {
-        MOS_temp[i] = MCP3208_Read_Channel(i + 4); // è¯»å–é€šé“ 4, 5, 6, 7
+        MOS_temp[i] = MCP3208_Read_Channel(i + 4); // ¶ÁÈ¡Í¨µÀ 4, 5, 6, 7
     }
 }

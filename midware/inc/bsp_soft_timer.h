@@ -58,4 +58,3 @@ void BSP_SoftTimer_IncTick(void);
 #endif
 
 #endif /* __BSP_SOFT_TIMER_H */
-

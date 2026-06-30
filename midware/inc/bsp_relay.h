@@ -49,4 +49,3 @@ void Relay_Init(void);
 void Relay_Set_Combination(uint8_t combination);
 
 #endif /* __BSP_RELAY_H */
-

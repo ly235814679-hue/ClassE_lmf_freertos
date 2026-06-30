@@ -31,11 +31,12 @@
 
 enum Button_IDs {
     KEY_ONBOARD_ID,
-    KEY_EXTERNAL_ID
+    KEY_EXTERNAL_ID,
+    KEY_RF8_ID
 };
 
 void bsp_multibutton_Init(void);
 void BTN_ONBOARD_PRESS_DOWN_Handler(void* btn);
 void BTN_EXTERNAL_PRESS_DOWN_Handler(void* btn);
-
+void BTN_RF8_PRESS_DOWN_Handler(void* btn);
 

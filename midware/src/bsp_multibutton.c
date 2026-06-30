@@ -16,11 +16,8 @@
 #include "bsp_multibutton.h"
 #include "app_event.h"
 #include "bsp_led.h"
-#include "five_pluse_ctrl.h" 
 
-
-
-struct Button btn_sw1,btn_sw2;
+struct Button btn_sw1,btn_sw2,btn_RF8;
 
 /**
   * @brief  内部函数，按键IO读取实现
@@ -37,7 +34,9 @@ static uint8_t read_button_GPIO(uint8_t button_id)
         
         case KEY_EXTERNAL_ID:    
             return HAL_GPIO_ReadPin(EXT_BTN_GPIO_Port,EXT_BTN_Pin);
-
+        
+        case KEY_RF8_ID:    
+            return HAL_GPIO_ReadPin(GPIOB,GPIO_PIN_3);
         default:
             return 0;
     }
@@ -53,10 +52,15 @@ void bsp_multibutton_Init(void){
     HAL_TIM_Base_Start_IT(&htim1);
     button_init(&btn_sw1, read_button_GPIO, 0, KEY_ONBOARD_ID);
     button_init(&btn_sw2, read_button_GPIO, 0, KEY_EXTERNAL_ID);
+    button_init(&btn_RF8, read_button_GPIO, 0, KEY_RF8_ID);
+    
     button_attach(&btn_sw1, PRESS_DOWN,BTN_ONBOARD_PRESS_DOWN_Handler);
     button_attach(&btn_sw2, PRESS_DOWN,BTN_EXTERNAL_PRESS_DOWN_Handler);
+    button_attach(&btn_RF8, PRESS_DOWN,BTN_RF8_PRESS_DOWN_Handler);
+    
     button_start(&btn_sw1);
     button_start(&btn_sw2);
+    button_start(&btn_RF8);
 
 }
 /**
@@ -66,11 +70,7 @@ void bsp_multibutton_Init(void){
   */
 void BTN_ONBOARD_PRESS_DOWN_Handler(void* btn){
     led2_toggle();
-//    app_event_send(EVT_KEY,0);
-    if (current_state_PA == STATE_WAIT) {
-        current_state_PA = STATE_WORK;
-    }
-
+    app_event_send(EVT_KEY,0);
 
 }
 /**
@@ -80,7 +80,16 @@ void BTN_ONBOARD_PRESS_DOWN_Handler(void* btn){
   */
 void BTN_EXTERNAL_PRESS_DOWN_Handler(void* btn){
 
+}
 
 
+/**
+    * @brief  外接RF8按键按下回调
+  * @param  None.
+  * @retval None
+  */
+void BTN_RF8_PRESS_DOWN_Handler(void* btn){
+    led2_toggle();
+    app_event_send(EVT_DEBUG,0);
 
 }

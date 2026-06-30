@@ -98,9 +98,9 @@ void Error_Handler(void);
 #define EXT_BTN_Pin GPIO_PIN_6
 #define EXT_BTN_GPIO_Port GPIOB
 #define SYS_SIG_Pin GPIO_PIN_7
-#define SYS_SIG_GPIO_Port GPIOB
+#define SYS_SIG_Port GPIOB
 #define SYS_PWR_Pin GPIO_PIN_8
-#define SYS_PWR_GPIO_Port GPIOB
+#define SYS_PWR_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

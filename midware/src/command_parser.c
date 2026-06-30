@@ -180,4 +180,3 @@ void parse_ascii_command(char* cmd_str, uint16_t len) {
         UART_Send_Reply("ERR,UNKNOWN_CMD\r\n");
     }
 }
-

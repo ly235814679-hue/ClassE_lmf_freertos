@@ -48,8 +48,8 @@ void BSP_SoftTimer_Init(void)
     // 2. 创建并启动任务 (500ms 周期)
 //    multiTimerStart(&timer_pid, 500, Callback_TempPidUpdate, NULL);
 
-//    // 3. 创建并启动任务
-//    multiTimerStart(&timer_debug, 200, Callback_Debug, NULL);
+    // 3. 创建并启动任务
+//    multiTimerStart(&timer_debug, 20000, Callback_Debug, NULL);
 //    
 //    // 4.创建并启动温度读取任务
 //    multiTimerStart(&timer_temp, 100, Callback_GET_TEMP, NULL);
@@ -101,7 +101,7 @@ static void Callback_Debug(MultiTimer* timer, void* userData)
 {        
     
     app_event_send(EVT_DEBUG,0);
-//    multiTimerStart(timer, 250, Callback_Debug, userData);
+//    multiTimerStart(timer, 20000, Callback_Debug, userData);
 }
 
 static void Callback_GET_TEMP(MultiTimer* timer, void* userData)

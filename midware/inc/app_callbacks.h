@@ -54,4 +54,3 @@ void App_Callbacks_Init(void);
 #endif
 
 #endif /* __APP_CALLBACKS_H */
-

@@ -37,4 +37,3 @@ void ADC_Sin_Test_Stop(void);
 #endif
 
 #endif /* __ADC_SIN_TEST_H */
-

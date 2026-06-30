@@ -46,4 +46,3 @@ void led2_toggle(void);
 #endif
 
 #endif /* __BSP_LED_H */
-

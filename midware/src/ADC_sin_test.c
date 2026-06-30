@@ -26,4 +26,3 @@ void ADC_Sin_Test_Stop(void)
 {
     HAL_ADC_Stop_DMA(&hadc1);
 }
-

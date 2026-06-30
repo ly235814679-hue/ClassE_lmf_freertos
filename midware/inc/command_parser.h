@@ -36,4 +36,3 @@ void UART_Send_Reply(const char* format, ...);
 #endif
 
 #endif /* __COMMAND_PARSER_H */
-

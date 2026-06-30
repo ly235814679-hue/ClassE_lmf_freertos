@@ -4,7 +4,7 @@
 #include "adc.h"    
 #include "tim.h"    
 #include "multi_button.h"
-#include "bsp_ringbuffer.h"      
+#include "bsp_ringbuffer.h"
 #include "app_event.h"
 #include "bsp_led.h"
 #include "bsp_relay.h"
@@ -25,17 +25,26 @@ volatile uint16_t SPI_DATA[16];                            //SPI读取到的数�
 /* ============================================================ */
 
 /**
-  * @brief  定时器更新中断回调
+  * @brief  定时器更新中断回调，包括multibutton和freertos占用的定时器
   * @param  htim: 定时器句柄指针
   */
-//void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
-//    
-//    if(htim->Instance == TIM1){
-//    
-//        button_ticks();
-//    }
-//}
-/*由于freertos的会占用一个定时器，所以生成的时候也生成了一个定时器的回调函数*/
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  /* USER CODE BEGIN Callback 0 */
+
+  /* USER CODE END Callback 0 */
+  if (htim->Instance == TIM4)
+  {
+    HAL_IncTick();
+  } //freertos使用的定时器
+  /* USER CODE BEGIN Callback 1 */
+  if(htim->Instance == TIM1){
+
+    button_ticks();
+  }//multibutton使用的定时器
+  
+  /* USER CODE END Callback 1 */
+}
 
 /**
   * @brief  UART DMA/中断 接收完成回调
@@ -167,7 +176,7 @@ void app_event_handler(const app_evt_t* evt) {
 //            HAL_Delay(500);
 //            Relay_Set_Combination(RELAY_ALL_ON);//继电器全
 //            HAL_Delay(500);
-//            RF_Matching_Optimize();//遍历所有继电器
+            RF_Matching_Optimize();//遍历所有继电器
 
 
 //            SIG_ON();
@@ -191,4 +200,3 @@ void app_event_handler(const app_evt_t* evt) {
             break;
     }
 }
-

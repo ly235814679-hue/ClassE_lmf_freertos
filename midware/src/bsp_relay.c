@@ -5,7 +5,7 @@
  * 顺序对应：通道1 (Bit0), 通道2 (Bit1), 通道3 (Bit2), 通道4 (Bit3)
  */
 static const Relay_GPIO_t Relay_Map[RELAY_COUNT] = {
-    {RELAY_1_GPIO_Port, RELAY_1_Pin}, // Relay 1 ,PA12
+    {RELAY_1_GPIO_Port, RELAY_1_Pin}, // Relay 1 ,PA7812
     {RELAY_2_GPIO_Port, RELAY_2_Pin}, // Relay 2 ,PA11
     {RELAY_3_GPIO_Port, RELAY_3_Pin}, // Relay 3 ,PA10
     {RELAY_4_GPIO_Port, RELAY_4_Pin}  // Relay 4 ,PA9

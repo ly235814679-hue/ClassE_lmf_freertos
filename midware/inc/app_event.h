@@ -92,6 +92,3 @@ void app_event_handler(const app_evt_t* evt);
 #endif
 
 #endif /* APP_EVENT_H */
-
-
-

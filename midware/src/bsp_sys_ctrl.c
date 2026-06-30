@@ -1,7 +1,5 @@
 #include "bsp_sys_ctrl.h"
 #include "bsp_led.h"
-#include "cmsis_os.h"
-
 
 /**
   * @brief  系统控制IO初始化
@@ -49,24 +47,24 @@ void Cool_Pulse_ctr(uint8_t Pulse_count)
     uint8_t i;
     /* 1. 预冷却 */
     HAL_GPIO_WritePin(GPIOB, USER_IO3_Pin, GPIO_PIN_SET);
-    osDelay(50);
+    HAL_Delay(50);
     HAL_GPIO_WritePin(GPIOB, USER_IO3_Pin, GPIO_PIN_RESET);
     
     /* 2. 加热时冷却 */
     for(i=0;i<Pulse_count;i++)
     {
-        osDelay(200);
+        HAL_Delay(200);
         led1_toggle();
         HAL_GPIO_WritePin(GPIOB, USER_IO3_Pin, GPIO_PIN_SET);
-        SIG_ON();
-        osDelay(50);
-        SIG_OFF();
+        Sys_Start();
+        HAL_Delay(50);
+        Sys_Stop();
         HAL_GPIO_WritePin(GPIOB, USER_IO3_Pin, GPIO_PIN_RESET);
     }
 
     /* 3. 后冷却 */
     HAL_GPIO_WritePin(GPIOB, USER_IO3_Pin, GPIO_PIN_SET);
-    osDelay(50);
+    HAL_Delay(50);
     HAL_GPIO_WritePin(GPIOB, USER_IO3_Pin, GPIO_PIN_RESET);
 }
 

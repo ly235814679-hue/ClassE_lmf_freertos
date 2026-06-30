@@ -36,4 +36,4 @@ classe_lmf_freertos_2026_05_03/bsp_multibutton.o: \
   ..\Drivers\STM32F1xx_HAL_Driver\Inc\stm32f1xx_hal_uart.h \
   ..\Core\Inc\main.h ..\Core\Inc\tim.h ..\Core\Inc\main.h \
   ..\midware\inc\app_event.h ..\lwrb\include\lwrb\lwrb.h \
-  ..\midware\inc\bsp_led.h ..\Task\five_pluse_ctrl.h
+  ..\midware\inc\bsp_led.h
